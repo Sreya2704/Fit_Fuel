@@ -1,0 +1,158 @@
+# USER
+
+# register
+###
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username":"abn",
+    "email":"akadh@gmail.com",
+    "password1":"Password@123",
+    "password2":"Password@123",
+    "phone":"97635587890"
+}
+
+#token
+###
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username":"akash",
+    "password":"Password@123"
+}
+
+#django-"token": "e84059c46ef6bfb36a3fe0e6c4d9548571190d97" username:password
+#java@gmail.com- "token": "981ba9207151a3759226b2ddf884d10cdd174fbe" email:password
+
+#api call for creating profile
+
+###
+POST http://127.0.0.1:8000/api/profile/
+Content-Type: application/json
+Authorization: Token 0f4451efebf096097ecb6a1b9eaa510b620e4223
+
+{
+    "age":100,
+    "gender":"male",
+    "height":172,
+    "weight":60,
+    "activity_level":"sedentary",
+    "goal":"weight_loss"
+    
+}
+
+# to get a profile
+
+###
+GET http://127.0.0.1:8000/api/userprofile/
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+# to update a profile
+###
+PUT http://127.0.0.1:8000/api/userprofile/
+Content-Type: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+{
+  "id": 1,
+  "user": "django",
+  "age": 23,
+  "gender": "female",
+  "height": "155.00",
+  "weight": "61.00",
+  "target_weight": null,
+  "duration": null,
+  "activity_level": "sedentary",
+  "goal": "weight_loss",
+  "bmi": "24.34",
+  "daily_calorie_goal": 1572,
+  "profile_image": null,
+  "created_at": "2026-05-19T03:35:20.145153Z",
+  "updated_at": "2026-05-19T03:35:20.145177Z"
+}
+
+# create a food log
+###
+POST http://127.0.0.1:8000/api/logs/
+Content-Type: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+{
+    "title":"tea",
+    "meal_type":"snack",
+    "quantity":"1 no.",
+    "calories":1000
+}
+
+#api call for getting todays log
+###
+GET http://127.0.0.1:8000/api/logs/
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+# api call for filtering using start date and end date
+###
+GET http://127.0.0.1:8000/api/logs/?start_date=2026-05-01&end_date=2026-05-29
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+# api call for filtering using yesterday
+###
+GET http://127.0.0.1:8000/api/logs/?filter_type=yesterday
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+###
+GET http://127.0.0.1:8000/api/4/foodlogs/
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+###
+PUT http://127.0.0.1:8000/api/4/foodlogs/
+Content-Type: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+{
+    "title":"fried rice",
+    "meal_type":"lunch",
+    "quantity":"1 no.",
+    "calories":150
+}
+
+###
+POST http://127.0.0.1:8000/api/dietplan/
+Content-Type: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+{
+    "goal":"weight_loss",
+    "target_weight":60,
+    "duration":2
+}
+
+#to get today summary
+###
+GET http://127.0.0.1:8000/api/summary/
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+# yesterday summary
+###
+GET http://127.0.0.1:8000/api/summary/?filter_type=yesterday
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+# this week summary
+###
+GET http://127.0.0.1:8000/api/summary/?filter_type=this_week
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
+
+# api call for summary from start date and end date
+###
+GET http://127.0.0.1:8000/api/summary/?start_date=2026-05-01&end_date=2026-05-29
+Accept: application/json
+Authorization: Token e84059c46ef6bfb36a3fe0e6c4d9548571190d97
